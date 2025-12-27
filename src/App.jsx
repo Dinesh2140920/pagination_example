@@ -7,49 +7,49 @@ import User from "./User";
 import { set } from "mongoose";
 
 function App() {
-  // const [post, setPosts] = useState([]);
-  // const [loading, setLoading] = useState(false);
-  // const [error, setError] = useState(false);
+  const [post, setPosts] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
-  // const [currentpage, setcurrentPage] = useState(1);
-  // const [postsPerPage, setPostPerPage] = useState(10);
+  const [currentpage, setcurrentPage] = useState(1);
+  const [postsPerPage, setPostPerPage] = useState(10);
 
  
 
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       setLoading(true);
-  //       const response = await fetch(
-  //         "https://jsonplaceholder.typicode.com/posts"
-  //       );
-  //       if (!response.ok) {
-  //         throw new Error(`HTTP error! status: ${response.status}`);
-  //       }
-  //       const data = await response.json();
-  //       setPosts(data);
-  //       setLoading(false);
-  //     } catch (error) {
-  //       console.log("error", error);
-  //       setError(true);
-  //       setLoading(false);
-  //     }
-  //   };
-  //   fetchData();
-  // }, []);
-  // if (error) {
-  //   return <h2>Something went wrong....</h2>;
-  // }
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/posts"
+        );
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        setPosts(data);
+        setLoading(false);
+      } catch (error) {
+        console.log("error", error);
+        setError(true);
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+  if (error) {
+    return <h2>Something went wrong....</h2>;
+  }
 
-  // const lastPostIndex = currentpage * postsPerPage;
-  // const firstPostIndex = lastPostIndex - postsPerPage;
+  const lastPostIndex = currentpage * postsPerPage;
+  const firstPostIndex = lastPostIndex - postsPerPage;
 
-  // const currentposts = post.slice(firstPostIndex, lastPostIndex);
-  // const totalPg = Math.ceil(post.length / postsPerPage);
+  const currentposts = post.slice(firstPostIndex, lastPostIndex);
+  const totalPg = Math.ceil(post.length / postsPerPage);
 
-  // const paginate = (pageNumber) => {
-  //   setcurrentPage(pageNumber);
-  // };
+  const paginate = (pageNumber) => {
+    setcurrentPage(pageNumber);
+  };
 
     
  
@@ -57,15 +57,15 @@ function App() {
  
   return (
     <>
-      <Routes >
+      {/* <Routes >
       <Route path='/' element={<Profile/>}/>
       <Route path='/products' element={<Products/>}/>
        <Route path='/user' element={<User/>}/>
-      </Routes> 
-      {/* <h2>Posts:</h2> */}
-      {/* {error && <p>Something went wrong....</p>} */}
-      {/* {loading && <p>content loading. Please wait....</p>} */}
-      {/* <div>
+      </Routes>  */}
+      <h2>Posts:</h2>
+      {error && <p>Something went wrong....</p>}
+      {loading && <p>content loading. Please wait....</p>}
+      <div>
         <ul>
           {currentposts.map((item) => (
             <li key={item.id}>
@@ -95,7 +95,7 @@ function App() {
           </button>
           <button onClick={() => paginate(totalPg)}>Last</button>
         </div>
-      </div> */}
+      </div> 
 
     
     </>
